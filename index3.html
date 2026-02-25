@@ -84,11 +84,23 @@
         color: green;
     }
 
+    #continueBtn {
+        margin-top: 15px;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        color: white;
+        display: none; /* Hidden until 100% */
+    }
+
     @keyframes fadeIn {
         from {opacity: 0; transform: translateY(15px);}
         to {opacity: 1; transform: translateY(0);}
     }
-
 </style>
 </head>
 
@@ -96,7 +108,7 @@
 
 <div class="dashboard">
     <h2>📢 Referral Campaign</h2>
-    <p>Share your unique referral link to unlock your reward.</p>
+    <p>Share your unique referral link to increase your progress.</p>
 
     <div class="progress-container">
         <div class="progress-bar" id="progressBar">0%</div>
@@ -105,16 +117,16 @@
     <button class="share-btn" onclick="shareLink()">Share via WhatsApp</button>
 
     <div class="message" id="statusMessage"></div>
+
+    <button id="continueBtn" onclick="goNextPage()">Continue</button>
 </div>
 
 <script>
-
 let progress = 0;
 
 function shareLink() {
-
     // Open WhatsApp with pre-filled message
-    const message = encodeURIComponent("Join this exclusive reward campaign now! 🔥");
+    const message = encodeURIComponent("Join this referral campaign! 🔥");
     window.open("https://wa.me/?text=" + message, "_blank");
 
     // Simulate share progress
@@ -125,11 +137,22 @@ function shareLink() {
     }
 
     if (progress === 100) {
-        document.getElementById("statusMessage").textContent = "🎉 Congratulations! Reward Unlocked.";
+        document.getElementById("statusMessage").textContent = "🎉 Reward unlocked!";
         document.getElementById("statusMessage").classList.add("success");
+        const continueBtn = document.getElementById("continueBtn");
+        continueBtn.style.display = "block";
+
+        // Automatically go to index4.html after 2 seconds
+        setTimeout(() => {
+            window.location.href = "index4.html";
+        }, 2000);
     }
 }
 
+// Optional manual Continue button
+function goNextPage() {
+    window.location.href = "index4.html";
+}
 </script>
 
 </body>
